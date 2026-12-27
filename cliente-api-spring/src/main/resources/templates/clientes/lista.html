@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clientes · Gestão</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script defer th:src="@{/js/app.js}"></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar__inner">
+            <div class="brand">
+                <span class="brand__mark">◆</span>
+                <span>Gestão de Clientes</span>
+            </div>
+            <div class="topbar__spacer"></div>
+            <a th:href="@{/web/clientes/novo}">Novo cliente</a>
+            <a href="/clientes" target="_blank" rel="noopener">API JSON ↗</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <div class="hero__row">
+                <div>
+                    <h1>Clientes</h1>
+                    <p>Gerencie sua carteira de clientes, status e follow-ups.</p>
+                </div>
+                <a class="btn btn--primary" th:href="@{/web/clientes/novo}">+ Novo cliente</a>
+            </div>
+        </section>
+
+        <section class="toolbar card">
+            <div class="search">
+                <span class="search__icon">🔍</span>
+                <input type="text" data-search placeholder="Buscar por nome, documento, e-mail ou telefone...">
+            </div>
+            <select class="select" data-filter-status>
+                <option value="">Status: todos</option>
+                <option th:each="s : ${statusList}" th:value="${s}" th:text="${s}"></option>
+            </select>
+            <select class="select" data-filter-ativo>
+                <option value="">Situação: todos</option>
+                <option value="true">Ativos</option>
+                <option value="false">Arquivados</option>
+            </select>
+            <select class="select" data-page-size>
+                <option value="5">5 / página</option>
+                <option value="10" selected>10 / página</option>
+                <option value="25">25 / página</option>
+            </select>
+            <div class="toolbar__count"><b data-count>0</b> cliente(s)</div>
+        </section>
+
+        <section class="card table-card">
+            <div class="table-scroll">
+                <table class="data-table" data-table>
+                    <thead>
+                    <tr>
+                        <th class="sortable" data-sort data-column="0" data-type="number">ID</th>
+                        <th class="sortable" data-sort data-column="1" data-type="text">Nome</th>
+                        <th class="sortable" data-sort data-column="2" data-type="text">Documento</th>
+                        <th class="sortable" data-sort data-column="3" data-type="text">E-mail</th>
+                        <th class="sortable" data-sort data-column="4" data-type="text">Status</th>
+                        <th class="sortable" data-sort data-column="5" data-type="text">Situação</th>
+                        <th>Ações</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="c : ${clientes}" th:attr="data-status=${c.status},data-ativo=${c.ativo}">
+                        <td class="num" th:text="${c.id}"></td>
+                        <td class="nome" th:text="${c.nome}"></td>
+                        <td th:text="${c.documento}"></td>
+                        <td th:text="${c.email}"></td>
+                        <td><span class="badge" th:classappend="'badge--' + ${c.status}" th:text="${c.status}"></span></td>
+                        <td><span class="pill" th:classappend="${c.ativo} ? 'pill--ativo' : 'pill--arquivado'"
+                                  th:text="${c.ativo} ? 'Ativo' : 'Arquivado'"></span></td>
+                        <td>
+                            <div class="actions">
+                                <a class="icon-btn" th:href="@{/web/clientes/{id}/editar(id=${c.id})}">✎ Editar</a>
+                                <a class="icon-btn" th:href="@{/web/clientes/{id}/notas(id=${c.id})}">💬 Notas</a>
+                                <form th:if="${c.ativo}" th:action="@{/web/clientes/{id}/arquivar(id=${c.id})}" method="post"
+                                      data-confirm="Arquivar este cliente?">
+                                    <button type="submit" class="icon-btn icon-btn--danger">Arquivar</button>
+                                </form>
+                                <form th:if="${!c.ativo}" th:action="@{/web/clientes/{id}/reativar(id=${c.id})}" method="post">
+                                    <button type="submit" class="icon-btn">↺ Reativar</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr data-empty style="display:none">
+                        <td colspan="7">
+                            <div class="empty">
+                                <div class="empty__icon">🗂️</div>
+                                <h3>Nenhum cliente encontrado</h3>
+                                <p>Ajuste a busca ou cadastre um novo cliente.</p>
+                            </div>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="pagination" data-pagination></div>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,4 @@
+# Netlify — publica apenas o SPA estático (frontend-spa/).
+# A API REST (Spring) fica hospedada à parte; o SPA consome ela via fetch.
+[build]
+  publish = "frontend-spa"

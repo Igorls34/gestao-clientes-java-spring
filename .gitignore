@@ -1,0 +1,28 @@
+# ============================================================
+#  Arquivos ignorados pelo Git (fonte única do projeto).
+# ============================================================
+
+# Saida de build do Maven
+target/
+**/target/
+
+# Dados de runtime (bancos locais: SQLite do Java puro e H2 do Spring)
+data/
+*.db
+*.mv.db
+*.mv.db.trace.db
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# Logs
+*.log
+
+# Sistema operacional
+.DS_Store
+Thumbs.db

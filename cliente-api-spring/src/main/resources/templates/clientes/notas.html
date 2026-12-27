@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="'Notas de ' + ${cliente.nome}">Notas</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar__inner">
+            <div class="brand">
+                <span class="brand__mark">◆</span>
+                <span>Gestão de Clientes</span>
+            </div>
+            <div class="topbar__spacer"></div>
+            <a th:href="@{/web/clientes}">← Voltar para clientes</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="card notes-card">
+            <h1 th:text="'Notas de ' + ${cliente.nome}">Notas</h1>
+            <div class="notes-meta">
+                <span class="pill pill--ativo">Documento: <span th:text="${cliente.documento}"></span></span>
+                <span class="badge" th:classappend="'badge--' + ${cliente.status}" th:text="${cliente.status}"></span>
+                <span class="pill" th:classappend="${cliente.ativo} ? 'pill--ativo' : 'pill--arquivado'"
+                      th:text="${cliente.ativo} ? 'Ativo' : 'Arquivado'"></span>
+            </div>
+
+            <form class="note-form" th:action="@{/web/clientes/{id}/notas(id=${cliente.id})}" method="post">
+                <textarea name="texto" rows="2" placeholder="Nova nota de atendimento/follow-up..." required></textarea>
+                <button type="submit" class="btn btn--primary">Adicionar</button>
+            </form>
+
+            <ul class="note-list">
+                <li class="note-item" th:each="n : ${notas}">
+                    <div class="note-item__date" th:text="${n.criadoEm}"></div>
+                    <div class="note-item__text" th:text="${n.texto}"></div>
+                </li>
+                <li class="note-item" th:if="${#lists.isEmpty(notas)}">
+                    <div class="note-item__text">Nenhuma nota ainda. Registre o primeiro contato acima. 👆</div>
+                </li>
+            </ul>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+      Agregador (pom) do estudo comparativo. Nao e um "parent": cada modulo
+      mantem o proprio parent (o Spring usa spring-boot-starter-parent, o puro
+      nao tem parent). Este pom apenas agrupa os dois para permitir:
+          mvn test    -> roda os testes dos DOIS modulos
+          mvn package -> empacota os dois
+
+      Para RODAR (executar) um modulo, continue usando os scripts (run.bat/run.sh)
+      ou os comandos dentro de cada pasta (mvn exec:java / mvn spring-boot:run),
+      pois a execucao e por-modulo.
+    -->
+    <groupId>com.dio.cliente</groupId>
+    <artifactId>projeto-dio-java</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+
+    <name>projeto-dio-java</name>
+    <description>Estudo comparativo Java puro vs Spring (agregador multi-modulo)</description>
+
+    <modules>
+        <module>cliente-core-java</module>
+        <module>cliente-api-spring</module>
+    </modules>
+</project>

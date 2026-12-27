@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clientes · SPA</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar__inner">
+            <div class="brand"><span class="brand__mark">◆</span><span>Gestão de Clientes (SPA)</span></div>
+            <div class="topbar__spacer"></div>
+            <button class="btn btn--primary" data-novo>+ Novo cliente</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <div class="hero__row">
+                <div>
+                    <h1>Clientes</h1>
+                    <p>Frontend estático consumindo a API REST via <code>fetch</code>.</p>
+                </div>
+                <div class="hero__actions">
+                    <a class="btn btn--ghost btn--sm" href="#" data-export="csv">⬇ CSV</a>
+                    <a class="btn btn--ghost btn--sm" href="#" data-export="json">⬇ JSON</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="toolbar card">
+            <div class="search">
+                <span class="search__icon">🔍</span>
+                <input type="text" data-search placeholder="Buscar por nome, documento, e-mail ou telefone...">
+            </div>
+            <select class="select" data-filtro-status>
+                <option value="">Status: todos</option>
+                <option>LEAD</option><option>ATIVO</option><option>PAUSADO</option><option>ENCERRADO</option>
+            </select>
+            <select class="select" data-filtro-ativo>
+                <option value="">Situação: todos</option>
+                <option value="true">Ativos</option>
+                <option value="false">Arquivados</option>
+            </select>
+            <div class="toolbar__count"><b data-count>0</b> cliente(s)</div>
+        </section>
+
+        <section class="card table-card">
+            <div class="table-scroll">
+                <table class="data-table">
+                    <thead>
+                    <tr>
+                        <th>ID</th><th>Nome</th><th>Documento</th><th>E-mail</th><th>Status</th><th>Situação</th><th>Ações</th>
+                    </tr>
+                    </thead>
+                    <tbody data-tbody></tbody>
+                </table>
+            </div>
+            <div class="empty" data-vazio hidden>
+                <div class="empty__icon">🗂️</div>
+                <h3>Nenhum cliente encontrado</h3>
+                <p>Ajuste a busca ou cadastre um novo cliente.</p>
+            </div>
+            <div class="pagination" data-paginacao></div>
+        </section>
+    </main>
+
+    <!-- Modal cliente (criar/editar) -->
+    <div class="modal-backdrop" data-modal hidden>
+        <div class="modal">
+            <div class="modal__title" data-modal-titulo>Cliente</div>
+            <form data-form-cliente>
+                <div class="field"><label>Nome</label><input name="nome" required></div>
+                <div class="field"><label>Documento (CPF/CNPJ)</label><input name="documento" required></div>
+                <div class="field"><label>Telefone</label><input name="telefone"></div>
+                <div class="field"><label>E-mail</label><input name="email" type="email"></div>
+                <div class="field"><label>Origem</label><input name="origem"></div>
+                <div class="field"><label>Status</label>
+                    <select name="status">
+                        <option>LEAD</option><option>ATIVO</option><option>PAUSADO</option><option>ENCERRADO</option>
+                    </select>
+                </div>
+                <div class="form-banner" data-form-erro hidden></div>
+                <div class="modal__actions">
+                    <button type="button" class="btn btn--ghost" data-cancelar>Cancelar</button>
+                    <button type="submit" class="btn btn--primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal notas -->
+    <div class="modal-backdrop" data-modal-notas hidden>
+        <div class="modal">
+            <div class="modal__title" data-notas-titulo>Notas</div>
+            <form class="note-form" data-form-nota>
+                <textarea name="texto" rows="2" placeholder="Nova nota..." required></textarea>
+                <button type="submit" class="btn btn--primary">Adicionar</button>
+            </form>
+            <ul class="note-list" data-notas-lista></ul>
+            <div class="modal__actions">
+                <button type="button" class="btn btn--ghost" data-cancelar-notas>Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

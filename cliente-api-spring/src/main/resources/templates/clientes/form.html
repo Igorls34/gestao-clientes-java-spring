@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${titulo}">Cliente</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar__inner">
+            <div class="brand">
+                <span class="brand__mark">◆</span>
+                <span>Gestão de Clientes</span>
+            </div>
+            <div class="topbar__spacer"></div>
+            <a th:href="@{/web/clientes}">← Voltar para clientes</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="card form-card">
+            <h1 th:text="${titulo}">Cliente</h1>
+            <p class="sub">Preencha os dados abaixo. O CPF/CNPJ é validado automaticamente.</p>
+
+            <div class="form-banner" th:if="${erro}" th:text="${erro}"></div>
+
+            <form th:action="${formAction}" th:object="${form}" method="post">
+                <div class="field">
+                    <label>Nome</label>
+                    <input type="text" th:field="*{nome}" placeholder="Nome completo">
+                    <div class="error" th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}"></div>
+                </div>
+                <div class="field">
+                    <label>Documento (CPF/CNPJ)</label>
+                    <input type="text" th:field="*{documento}" placeholder="000.000.000-00">
+                    <div class="error" th:if="${#fields.hasErrors('documento')}" th:errors="*{documento}"></div>
+                </div>
+                <div class="field">
+                    <label>Telefone</label>
+                    <input type="text" th:field="*{telefone}" placeholder="(00) 00000-0000">
+                </div>
+                <div class="field">
+                    <label>E-mail</label>
+                    <input type="text" th:field="*{email}" placeholder="email@exemplo.com">
+                    <div class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+                </div>
+                <div class="field">
+                    <label>Origem</label>
+                    <input type="text" th:field="*{origem}" placeholder="Site, indicação, WhatsApp...">
+                </div>
+                <div class="field">
+                    <label>Status</label>
+                    <select th:field="*{status}">
+                        <option th:each="s : ${statusList}" th:value="${s}" th:text="${s}"></option>
+                    </select>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn--primary">Salvar</button>
+                    <a class="btn btn--ghost" th:href="@{/web/clientes}">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </main>
+</body>
+</html>
